@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elmansy Security - شركة أنظمة الأمان</title>
+<!-- Google Fonts for Arabic and Modern Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo&family=Roboto&display=swap" rel="stylesheet" />
+<!-- Basic SEO -->
+<meta name="description" content="شركة المسانسي للأمن وأنظمة المراقبة في مصر. تركيب كاميرات، دعم فني، أنظمة صوت، وصيانة." />
+<!-- Styles -->
+<style>
+  /* Reset & Base Styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Cairo', 'Roboto', sans-serif;
+    background-color: #000;
+    color: #fff;
+    line-height: 1.6;
+    direction: rtl;
+    font-size: 16px;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Header */
+.header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(0, 0, 0, 0.9);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  z-index: 1000;
+  border-bottom: 1px solid #222;
+}
+
+.header .logo {
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #ff0000;
+}
+
+.header nav {
+  display: flex;
+  gap: 20px;
+}
+
+.header nav a {
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.header nav a:hover {
+  color: #ff0000;
+}
+
+/* Sections */
+section {
+  padding: 60px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h2 {
+  color: #ff0000;
+  margin-bottom: 20px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 2em;
+  text-align: center;
+}
+
+/* Hero Section */
+.hero {
+  background-image: url('https://images.unsplash.com/photo-1587614297150-0b6f495c0b49?ixlib=rb-4.0.4&auto=format&fit=crop&w=1920&q=80'); /* Replace with real hero image */
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  max-width: 800px;
+}
+
+.hero h1 {
+  font-family: 'Cairo', sans-serif;
+  font-size: 2.5em;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.2em;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+  text-align: center;
+}
+
+.btn-call {
+  background-color: #ff0000;
+  color: #fff;
+}
+
+.btn-call:hover {
+  background-color: #cc0000;
+  transform: scale(1.05);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #fff;
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-family: 'Cairo', sans-serif;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.btn-whatsapp:hover {
+  background-color: #1EBE57;
+  transform: scale(1.05);
+}
+
+.btn-whatsapp svg {
+  margin-left: 10px;
+}
+
+/* About Us */
+.about {
+  background-color: #111;
+  color: #fff;
+  text-align: center;
+  border-radius: 8px;
+  padding: 40px 20px;
+  box-shadow: 0 0 10px rgba(255,0,0,0.3);
+}
+
+.about p {
+  max-width: 700px;
+  margin: 0 auto;
+  font-size: 1.2em;
+}
+
+/* Services */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.service-card {
+  background-color: #222;
+  padding: 20px;
+  border-radius: 8px;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(255,0,0,0.4);
+}
+
+.service-card img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+/* Products */
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.product-card {
+  background-color: #222;
+  border-radius: 8px;
+  width: 250px;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(255,0,0,0.4);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 15px;
+  color: #fff;
+}
+
+.product-info h4 {
+  margin-bottom: 10px;
+}
+
+.why-choose {
+  background-color: #111;
+  padding: 40px 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255,0,0,0.3);
+}
+
+.why-choose ul {
+  list-style: none;
+  max-width: 700px;
+  margin: auto;
+  padding: 0;
+}
+
+.why-choose li {
+  margin: 15px 0;
+  font-size: 1.2em;
+  display: flex;
+  align-items: center;
+}
+
+.why-choose li::before {
+  content: "✔️";
+  margin-left: -25px;
+  margin-right: 15px;
+  color: #ff0000;
+  font-size: 1.5em;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+  justify-content: center;
+}
+
+.gallery img {
+  width: 200px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 4px;
+  transition: transform 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+
+/* Contact */
+.contact {
+  background-color: #111;
+  padding: 40px 20px;
+  border-radius: 8px;
+  max-width: 700px;
+  margin: auto;
+  box-shadow: 0 0 10px rgba(255,0,0,0.3);
+}
+
+.contact h2 {
+  margin-bottom: 20px;
+}
+
+.contact-info {
+  margin-bottom: 20px;
+  font-size: 1.2em;
+}
+
+.contact-info p {
+  margin: 10px 0;
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact input, .contact textarea {
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+.contact button {
+  padding: 15px;
+  background-color: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact button:hover {
+  background-color: #cc0000;
+}
+
+/* Footer & Misc */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #000;
+  color: #777;
+  font-size: 0.9em;
+}
+
+/* Scroll Animations */
+[data-aos] {
+  opacity: 0;
+  transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+[data-aos].aos-animate {
+  opacity: 1;
+  transform: translate(0);
+}
+</style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="header">
+  <div class="logo">Elmansy Security</div>
+  <nav>
+    <a href="#about">عنا</a>
+    <a href="#services">الخدمات</a>
+    <a href="#products">المنتجات</a>
+    <a href="#why">لماذا نحن</a>
+    <a href="#gallery">الأعمال</a>
+    <a href="#contact">اتصل بنا</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <h1>أمِّن مكانك مع Elmansy Security</h1>
+    <p>تركيب كاميرات مراقبة باحترافية ودعم فني سريع</p>
+    <a href="#contact" class="btn btn-call">اتصل الآن</a>
+  </div>
+</section>
+
+<!-- WhatsApp Fixed Button -->
+<a href="https://wa.me/201202828558" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#fff" viewBox="0 0 24 24"><path d="M20.52 3.48A11.99 11.99 0 0012 0C5.372 0 0 5.372 0 12c0 2.127.55 4.118 1.52 5.878L0 24l6.122-1.52A11.977 11.977 0 0012 24c6.628 0 12-5.372 12-12 0-3.457-1.44-6.605-3.48-8.52zM12 22c-2.744 0-5.328-.778-7.52-2.122l-.429-.33-3.626.9.964-3.582-.341-.436A9.954 9.954 0 012 12c0-5.514 4.486-10 10-10s10 4.486 10 10-4.486 10-10 10zm-1.597-3.757c-.415 0-.83-.159-1.146-.477l-.805-.805c-.31-.31-.477-.731-.477-1.146 0-.415.159-.83.477-1.146.31-.31.731-.477 1.146-.477s.83.159 1.146.477l.805.805c.31.31.477.731.477 1.146s-.159.83-.477 1.146c-.31.31-.731.477-1.146.477zm3.195-4.245c-.212 0-.422.085-.574.237l-1.518 1.518c-.31.31-.771.477-1.237.477s-.927-.168-1.237-.477l-2.475-2.475c-.31-.31-.477-.731-.477-1.146s.168-.837.477-1.146l1.518-1.518c.31-.31.731-.477 1.146-.477s.837.168 1.146.477l2.475 2.475c.31.31.477.731.477 1.146s-.168.837-.477 1.146c-.152.152-.362.237-.574.237z"/></svg>
+  <span>واتساب</span>
+</a>
+
+<!-- About Us -->
+<section id="about" class="about">
+  <h2>عنا</h2>
+  <p>
+    شركة المسانسي للأمن وأنظمة المراقبة تتمتع بخبرة طويلة وسمعة ممتازة في تركيب وصيانة أنظمة الأمان عالية الجودة في مصر. نحن نركز على بناء الثقة وتقديم أفضل الحلول لعملائنا.
+  </p>
+</section>
+
+<!-- Services -->
+<section id="services" class="services">
+  <h2>خدماتنا</h2>
+  <div class="service-card">
+    <img src="https://images.unsplash.com/photo-1612832021064-711534b2f1b4?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="كاميرات مراقبة">
+    <h3>تركيب كاميرات مراقبة (HD / IP)</h3>
+    <p>نقوم بتركيب أحدث أنواع الكاميرات لمراقبة عالية الجودة لضمان أمان كامل لمكانك.</p>
+  </div>
+  <div class="service-card">
+    <img src="https://images.unsplash.com/photo-1618288980169-94e031f8f533?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="برمجة وتكوين">
+    <h3>برمجة وتكوين الأنظمة</h3>
+    <p>نقوم بتخصيص أنظمة المراقبة لضمان الأداء الأمثل وسهولة الاستخدام.</p>
+  </div>
+  <div class="service-card">
+    <img src="https://images.unsplash.com/photo-1595433562694-2f7a9a618e4e?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="صيانة ودعم فني">
+    <h3>صيانة ودعم فني</h3>
+    <p>نقدم خدمات الصيانة والدعم الفني المستمر لضمان استمرارية عمل أنظمتكم بكفاءة.</p>
+  </div>
+  <div class="service-card">
+    <img src="https://images.unsplash.com/photo-1609368601023-09e4d4f8b30b?ixlib=rb-4.0.4&auto=format&fit=crop&w=80&q=80" alt="أنظمة صوت">
+    <h3>أنظمة صوت</h3>
+    <p>تصميم وتركيب أنظمة صوت عالية الجودة لمناسبات واحتياجات عملك.</p>
+  </div>
+</section>
+
+<!-- Products -->
+<section id="products" class="products">
+  <h2>منتجاتنا</h2>
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1602651348934-e0a795a2a0f1?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="كاميرات داهوا" />
+    <div class="product-info">
+      <h4>كاميرات Dahua</h4>
+      <p>كاميرات عالية الدقة تصل إلى 4K، مقاومة للعوامل الجوية، مع تقنية التعرف على الوجه.</p>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1618427002270-3a49a5d4c1f8?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="كاميرات Hikvision" />
+    <div class="product-info">
+      <h4>كاميرات Hikvision</h4>
+      <p>حلول مراقبة متطورة مع تقنيات الذكاء الاصطناعي والكشف عن الحركة.</p>
+    </div>
+  </div>
+  <div class="product-card">
+    <img src="https://images.unsplash.com/photo-1621758426845-2a7d1d4f0e3b?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="كاميرات UNV" />
+    <div class="product-info">
+      <h4>كاميرات UNV</h4>
+      <p>تصميم متين وفعال للمراقبة على مدار الساعة مع دعم الشبكة الواسعة.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section id="why" class="why-choose">
+  <h2>لماذا نحن</h2>
+  <ul>
+    <li>تركيب محترف يضمن الجودة</li>
+    <li>أسعار تنافسية مع ضمان الجودة</li>
+    <li>استجابة سريعة وفعالة</li>
+    <li>معدات ذات جودة عالية ومعتمدة</li>
+  </ul>
+</section>
+
+<!-- Gallery / Work Samples -->
+<section id="gallery" class="gallery">
+  <h2>صور الأعمال</h2>
+  <img src="https://images.unsplash.com/photo-1612832021064-711534b2f1b4?ixlib=rb-4.0.4&auto=format&fit=crop&w=400&q=80" alt="تركيب كاميرات" />
+  <img src="https://images.unsplash.com/photo-1618288980169-94e031f8f533?ixlib=rb-4.0.4&auto=format&fit=crop&w=400&q=80" alt="مراقبة" />
+  <img src="https://images.unsplash.com/photo-1595433562694-2f7a9a618e4e?ixlib=rb-4.0.4&auto=format&fit=crop&w=400&q=80" alt="فنيين" />
+  <img src="https://images.unsplash.com/photo-1609368601023-09e4d4f8b30b?ixlib=rb-4.0.4&auto=format&fit=crop&w=400&q=80" alt="أنظمة صوت" />
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact">
+  <h2>تواصل معنا</h2>
+  <div class="contact-info">
+    <p><strong>الهاتف وواتساب:</strong> 01202828558</p>
+    <p><strong>المنطقة:</strong> دمياط – فركة – كفر سعد (مصر)</p>
+  </div>
+  <form>
+    <input type="text" placeholder="اسمك" required />
+    <input type="email" placeholder="البريد الإلكتروني" required />
+    <textarea rows="4" placeholder="رسالتك" required></textarea>
+    <button type="submit">إرسال</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2024 شركة المسانسي للأمن وأنظمة المراقبة. جميع الحقوق محفوظة.
+</footer>
+
+<!-- Scripts -->
+<script>
+  // Smooth scroll for navigation
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
